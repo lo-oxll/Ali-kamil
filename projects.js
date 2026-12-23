@@ -58,6 +58,12 @@
         "live": "https://lo-oxll.github.io/Expenses/"
       },
       {
+        "name": "Calories",
+        "title": "حاسبة البروتين والكارب والدهون",
+        "desc": "أدخل عمرك وطولك ووزنك ونشاطك وهدفك، واحسب احتياجك اليومي من السعرات والبروتين والكارب والدهون مع توزيع الوجبات.",
+        "live": "https://lo-oxll.github.io/Calories/"
+      },
+      {
         "name": "QR_code",
         "title": "QR STORE — حرفية وتقنية",
         "desc": "علامة عراقية تدمج التقنية بالحرفية (تطريز، قص ليزر، طباعة مطاطية).",
@@ -124,6 +130,12 @@
         "live": "https://lo-oxll.github.io/Biocontrol/"
       },
       {
+        "name": "Sell",
+        "title": "العين الملكية",
+        "desc": "وجّه الكاميرا نحو القطع لتتعرف عليها بالذكاء الاصطناعي وتقدّر أسعارها بالدينار العراقي، مع تصدير القائمة إلى Excel. يحتاج مفتاح Anthropic خاصاً بالمستخدم.",
+        "live": "https://lo-oxll.github.io/Sell/"
+      },
+      {
         "name": "hudayousef",
         "title": "هدى يوسف — بوتيك وكوزمتك وعطور",
         "desc": "صفحة المتجر: مواقع الفروع وحسابات التسوق وأرقام الحجز والدعم.",
@@ -143,7 +155,7 @@
       }
   ];
   /* مستودعات لا تُعرض في الصفحة حتى لو وصلت من GitHub */
-  var HIDDEN = ['Slotify'];
+  var HIDDEN = ['Slotify', 'IQD1'];
   var KNOWN = { JavaScript: 'js', HTML: 'html', CSS: 'css', Python: 'py' };
   var grid = document.getElementById('projects');
 
