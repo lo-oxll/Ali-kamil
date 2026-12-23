@@ -1,28 +1,23 @@
 /* ============ الألوان: نهاري (افتراضي) ============ */
 :root{
-  --bg:#f6f5f1;
-  --card:#fff;
-  --card-h:#faf9f5;
-  --line:#e5e2d9;
-  --text:#18181b;
-  --muted:#62626a;
-  --accent:#8f6a0a;
-  --shadow:0 1px 2px rgba(24,24,27,.04),0 12px 32px -16px rgba(24,24,27,.12);
+  --bg:#f4f5f7;--card:#fff;--card-h:#eef0f5;--line:#d5d9e0;
+  --text:#0a0a0a;--muted:#585e6a;--accent:#14285a;
+  --shadow:0 1px 2px rgba(10,20,50,.05),0 12px 32px -16px rgba(10,20,50,.16);
+  --navy:linear-gradient(145deg,#1c3575 0%,#0f2050 50%,#081230 100%);
+  --silver:linear-gradient(145deg,#f4f6f9,#9aa3b2 50%,#e3e7ed);
   color-scheme:light;
 }
-/* ============ ليلي: حسب النظام ============ */
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
-    --bg:#0a0a0b;--card:#141416;--card-h:#1c1c20;--line:#27272c;
-    --text:#f4f4f5;--muted:#a1a1aa;--accent:#d4af37;--shadow:none;
+    --bg:#05070d;--card:#0c1120;--card-h:#131a2e;--line:#283047;
+    --text:#fff;--muted:#b3bac8;--accent:#c5cbd6;--shadow:none;
     color-scheme:dark;
   }
 }
-/* ============ ليلي: اختيار يدوي ============ */
 :root[data-theme="dark"]{
-  --bg:#0a0a0b;--card:#141416;--card-h:#1c1c20;--line:#27272c;
-  --text:#f4f4f5;--muted:#a1a1aa;--accent:#d4af37;--shadow:none;
-  color-scheme:dark;
+    --bg:#05070d;--card:#0c1120;--card-h:#131a2e;--line:#283047;
+    --text:#fff;--muted:#b3bac8;--accent:#c5cbd6;--shadow:none;
+    color-scheme:dark;
 }
 
 /* ============ الأساسيات ============ */
@@ -67,7 +62,7 @@ svg{
 header{text-align:center;padding-top:40px;margin-bottom:8px}
 .avatar-frame{
   width:152px;height:152px;margin:0 auto;padding:4px;
-  border-radius:50%;border:1px solid var(--accent);
+  border-radius:50%;background:var(--silver);
 }
 .avatar{
   width:100%;height:100%;display:block;border-radius:50%;
@@ -113,13 +108,12 @@ a.item:hover .ic{color:var(--c)}
 .arrow{width:16px;height:16px;stroke:var(--muted);transition:transform .18s}
 a.item:hover .arrow{transform:translateX(-3px)}
 
-/* الإجراء الرئيسي: أول عنصر (واتساب) */
-h2 + .list a.item:first-child[href^="https://wa.me"]{background:var(--text);color:var(--bg)}
-h2 + .list a.item:first-child[href^="https://wa.me"]:hover{opacity:.9}
-a.item[href^="https://wa.me"] .ic{background:#25d366;color:#06210f}
-a.item[href^="https://wa.me"] span,
-a.item[href^="https://wa.me"] .arrow{color:var(--bg);stroke:currentColor;opacity:.75}
-a.item[href^="https://wa.me"] .arrow{stroke:var(--bg)}
+/* الإجراء الرئيسي: واتساب */
+.list a.item[href^="https://wa.me"]{background:var(--navy);color:#fff}
+.list a.item[href^="https://wa.me"]:hover{filter:brightness(1.15)}
+.list a.item[href^="https://wa.me"] .ic{background:var(--silver);color:#0f2050}
+.list a.item[href^="https://wa.me"] span{color:#c5cbd6}
+.list a.item[href^="https://wa.me"] .arrow{stroke:#c5cbd6}
 
 /* ============ شبكة السوشال ============ */
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
@@ -131,6 +125,9 @@ a.item[href^="https://wa.me"] .arrow{stroke:var(--bg)}
 .grid a.item:hover{background:var(--card-h);border-color:var(--c)}
 .grid .tx{flex:none;max-width:100%}
 .grid .tx b{font-size:.82rem;font-weight:500}
+
+.card-link{display:inline-block;margin-top:16px;padding:10px 22px;border-radius:999px;background:var(--navy);color:#fff;text-decoration:none;font-size:.9rem;font-weight:600}
+.card-link:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 
 footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:40px}
 

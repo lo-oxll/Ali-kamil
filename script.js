@@ -11,7 +11,7 @@
     var metas = document.querySelectorAll('meta[name="theme-color"]');
     for (var i = 0; i < metas.length; i++) {
       metas[i].removeAttribute('media');
-      metas[i].setAttribute('content', mode === 'dark' ? '#0a0a0b' : '#f6f5f1');
+      metas[i].setAttribute('content', mode === 'dark' ? '#05070d' : '#f4f5f7');
     }
   }
 
