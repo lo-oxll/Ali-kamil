@@ -120,6 +120,32 @@
       "title": "قصّة | Gissa",
       "desc": "صفحة روابط متجر «قصّة» الإلكتروني وحساباته.",
       "live": "https://lo-oxll.github.io/gissa-web/"
+    },
+    {
+      "name": "Koodi",
+      "title": "كودي فاشن شوب",
+      "desc": "صفحة متجر كودي: الفروع وأوقات العمل وحسابات التسوق وأرقام التواصل.",
+      "live": "https://lo-oxll.github.io/Koodi/"
+    },
+    {
+      "name": "hudayousef",
+      "title": "هدى يوسف — بوتيك وكوزمتك وعطور",
+      "desc": "صفحة المتجر: مواقع الفروع وحسابات التسوق وأرقام الحجز والدعم.",
+      "live": "https://lo-oxll.github.io/hudayousef/"
+    },
+    {
+      "name": "Slotify",
+      "title": "وقتي — حجز المواعيد والتوظيف",
+      "desc": "منصة لحجز المواعيد والبحث عن عمل أو تقديم خدمة.",
+      "live": "https://lo-oxll.github.io/Slotify/"
+    },
+    {
+      "name": "EduFlow",
+      "title": "EduFlow — نظام إدارة المدارس",
+      "desc": "نظام متكامل لإدارة المدارس مع تسجيل الحضور ببطاقات NFC.",
+      "live": "https://eduflow-aeko.onrender.com/start",
+      "note": "ملاحظة: قد يتأخر فتح الموقع حتى 60 ثانية في المرة الأولى.",
+      "noCode": true
     }
   ];
   var KNOWN = { JavaScript: 'js', HTML: 'html', CSS: 'css', Python: 'py' };
@@ -199,9 +225,11 @@
     art.appendChild(langs);
     art.appendChild(el('p', '', p.desc || (repo && repo.description) || 'مشروع على GitHub'));
     if (live) links.appendChild(link(live, 'i-ext', 'الموقع'));
-    links.appendChild(link('https://github.com/' + OWNER + '/' + encodeURIComponent(name), 'i-github', 'الكود'));
+    if (!p.noCode) links.appendChild(link('https://github.com/' + OWNER + '/' + encodeURIComponent(name), 'i-github', 'الكود'));
+    if (p.note) art.appendChild(el('p', 'proj-note', p.note));
     art.appendChild(links);
-    if (repo) loadLangs(langs, name, repo.pushed_at);
+    if (repo && repo.langs) drawLangs(langs, repo.langs);
+    else if (repo) loadLangs(langs, name, repo.pushed_at);
     return art;
   }
 
@@ -212,7 +240,7 @@
     grid.textContent = '';
     BASE.forEach(function (p) {
       shown[key(p.name)] = true;
-      if (!repos || byKey[key(p.name)]) grid.appendChild(card(p, byKey[key(p.name)]));
+      if (!repos || byKey[key(p.name)] || p.noCode) grid.appendChild(card(p, byKey[key(p.name)]));
     });
     (repos || []).filter(function (r) { return !shown[key(r.name)]; })
       .sort(function (a, b) { return a.created_at < b.created_at ? -1 : 1; })
@@ -228,14 +256,27 @@
 
   var cached = read('repos');
   render(cached && cached.d);
-  if (cached && Date.now() - cached.t < TTL) return;
-  loadRepos(1, []).then(function (all) {
-    var repos = all.filter(function (r) { return !r.fork; }).map(function (r) {
-      return { name: r.name, description: r.description, homepage: r.homepage, has_pages: r.has_pages, created_at: r.created_at, pushed_at: r.pushed_at };
-    });
+
+  /* repos.json يولده GitHub Actions، فلا يستهلك الزائر حد الطلبات. عند غيابه نستخدم API مباشرة */
+  fetch('repos.json', { cache: 'no-cache' }).then(function (res) {
+    if (!res.ok) throw new Error(res.status);
+    return res.json();
+  }).then(function (repos) {
+    if (!Array.isArray(repos) || !repos.length) throw new Error('empty');
     save('repos', { t: Date.now(), d: repos });
     render(repos);
-  }).catch(function () {
-    note.textContent = 'تعذّر الاتصال بـ GitHub حالياً، قد لا تظهر أحدث المستودعات. أعد المحاولة لاحقاً.';
-  });
+  }).catch(fromApi);
+
+  function fromApi() {
+  if (cached && Date.now() - cached.t < TTL) return;
+    loadRepos(1, []).then(function (all) {
+      var repos = all.filter(function (r) { return !r.fork; }).map(function (r) {
+        return { name: r.name, description: r.description, homepage: r.homepage, has_pages: r.has_pages, created_at: r.created_at, pushed_at: r.pushed_at };
+      });
+      save('repos', { t: Date.now(), d: repos });
+      render(repos);
+    }).catch(function () {
+      note.textContent = 'تعذّر الاتصال بـ GitHub حالياً، قد لا تظهر أحدث المستودعات. أعد المحاولة لاحقاً.';
+    });
+  }
 })();

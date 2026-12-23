@@ -146,6 +146,7 @@ header.proj-head{padding:72px 20px 24px}
 .proj{border:1px solid var(--line);border-radius:22px;padding:20px 18px;box-shadow:var(--shadow);min-width:0}
 .proj h2{margin:0;font-size:1.15rem;color:var(--text);overflow-wrap:anywhere}
 .proj p{color:var(--muted);font-size:.92rem;margin-top:12px}
+.proj p.proj-note{color:var(--accent);font-size:.82rem;font-weight:600}
 .bar{display:flex;gap:2px;height:9px;border-radius:9px;overflow:hidden;margin-top:14px}
 .langs ul{display:flex;flex-wrap:wrap;gap:6px 16px;list-style:none;margin-top:10px;font-size:.82rem;color:var(--muted)}
 .langs li{display:flex;align-items:center;gap:6px}
