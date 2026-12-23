@@ -8,12 +8,15 @@
 <meta name="theme-color" content="#05070d" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#f4f9ff" media="(prefers-color-scheme: light)">
 <meta property="og:title" content="مشاريع علي كامل ياسين">
-<meta property="og:image" content="profile.jpg">
+<meta property="og:image" content="https://lo-oxll.github.io/Ali-kamil/profile.jpg">
+<meta property="og:url" content="https://lo-oxll.github.io/Ali-kamil/projects.html">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
 <link rel="icon" href="profile.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=8">
 <script>
 /* تطبيق الوضع المحفوظ قبل الرسم لتفادي الوميض */
 (function(){try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
@@ -24,10 +27,18 @@
 <main class="wrap">
   <button class="toggle" id="themeBtn" type="button" aria-label="تبديل الوضع الليلي والنهاري"><svg class="moon"><use href="#i-moon"/></svg><svg class="sun"><use href="#i-sun"/></svg></button>
   <header class="proj-head"><h1>مشاريعي</h1><a class="back" href="index.html"><svg aria-hidden="true"><use href="#i-back"/></svg><span>العودة إلى الرئيسية</span></a></header>
+  <nav class="cats" id="cats" aria-label="تصنيف المشاريع">
+    <button type="button" data-cat="all" aria-pressed="true">الكل</button>
+    <button type="button" data-cat="sys" aria-pressed="false">أنظمة</button>
+    <button type="button" data-cat="store" aria-pressed="false">متاجر</button>
+    <button type="button" data-cat="tool" aria-pressed="false">أدوات</button>
+    <button type="button" data-cat="faith" aria-pressed="false">دينية</button>
+    <button type="button" data-cat="iqd" aria-pressed="false">رمز العملة</button>
+  </nav>
   <div class="projects" id="projects"></div>
   <footer>© علي كامل ياسين</footer>
 </main>
-<script src="script.js?v=4"></script>
-<script src="projects.js?v=8"></script>
+<script src="script.js?v=5"></script>
+<script src="projects.js?v=9"></script>
 </body>
 </html>

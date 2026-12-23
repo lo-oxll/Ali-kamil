@@ -2,156 +2,181 @@
   var OWNER = 'lo-oxll', TTL = 6 * 3600 * 1000, API = 'https://api.github.com/';
   var BASE = [
       {
-        "name": "mlath_alkasheen",
-        "title": "مَلاذ الخاشعين",
-        "desc": "موقع للقرآن الكريم والزيارات والأدعية، مرتبة حسب أيام الأسبوع والمراقد.",
-        "live": "https://lo-oxll.github.io/mlath_alkasheen/"
-      },
-      {
         "name": "EduFlow",
         "title": "EduFlow — نظام إدارة المدارس",
         "desc": "نظام متكامل لإدارة المدارس مع تسجيل الحضور ببطاقات NFC.",
         "live": "https://eduflow-aeko.onrender.com/start",
         "note": "ملاحظة: قد يتأخر فتح الموقع حتى 60 ثانية في المرة الأولى.",
-        "noCode": true
-      },
-      {
-        "name": "exam-system",
-        "title": "منصة الاختبارات الإلكترونية",
-        "desc": "منصة اختبارات إلكترونية مع لوحة للمشرف لتعديل الأسئلة.",
-        "live": "https://lo-oxll.github.io/exam-system/"
+        "noCode": true,
+        "cat": "sys"
       },
       {
         "name": "police_martyrs_press",
         "title": "نظام مخازن مطبعة شهداء الشرطة",
         "desc": "نظام إدارة المخازن لمطبعة شهداء الشرطة.",
-        "live": "https://lo-oxll.github.io/police_martyrs_press/"
-      },
-      {
-        "name": "Master",
-        "title": "Master — دراسة الماجستير",
-        "desc": "مشروع يُعتمد عليه في دراسة الماجستير، قسم إدارة تقنيات المعلومات.",
-        "live": "https://lo-oxll.github.io/Master/"
+        "live": "https://lo-oxll.github.io/police_martyrs_press/",
+        "cat": "sys"
       },
       {
         "name": "Network",
         "title": "محاكي الشبكات والألياف الضوئية",
         "desc": "محاكاة تعليمية لشبكات FTTH: ميزانية القدرة، OTDR، تذاكر الأعطال، SLA، VLAN وطرفية أوامر.",
-        "live": "https://lo-oxll.github.io/Network/"
+        "live": "https://lo-oxll.github.io/Network/",
+        "cat": "sys"
+      },
+      {
+        "name": "mlath_alkasheen",
+        "title": "مَلاذ الخاشعين",
+        "desc": "موقع للقرآن الكريم والزيارات والأدعية، مرتبة حسب أيام الأسبوع والمراقد.",
+        "live": "https://lo-oxll.github.io/mlath_alkasheen/",
+        "cat": "faith"
+      },
+      {
+        "name": "exam-system",
+        "title": "منصة الاختبارات الإلكترونية",
+        "desc": "منصة اختبارات إلكترونية مع لوحة للمشرف لتعديل الأسئلة.",
+        "live": "https://lo-oxll.github.io/exam-system/",
+        "cat": "sys"
+      },
+      {
+        "name": "Master",
+        "title": "Master — دراسة الماجستير",
+        "desc": "مشروع يُعتمد عليه في دراسة الماجستير، قسم إدارة تقنيات المعلومات.",
+        "live": "https://lo-oxll.github.io/Master/",
+        "cat": "sys"
       },
       {
         "name": "Statistics",
         "title": "مختبر تحليل البيانات والإحصاء",
         "desc": "استورد CSV أو Excel وشاهد الإحصاءات الوصفية والارتباط والقيم الشاذة والرسوم فورًا، داخل المتصفح.",
-        "live": "https://lo-oxll.github.io/Statistics/"
+        "live": "https://lo-oxll.github.io/Statistics/",
+        "cat": "tool"
       },
       {
         "name": "Pharmacy",
         "title": "النظام الصيدلي",
         "desc": "نظام صيدلي يتضمن قاعدة بيانات للأدوية.",
-        "live": "https://lo-oxll.github.io/Pharmacy/"
+        "live": "https://lo-oxll.github.io/Pharmacy/",
+        "cat": "sys"
       },
       {
         "name": "Expenses",
         "title": "مختبر الميزانية الشخصية",
         "desc": "أدخل الراتب والمصروفات والديون وهدف الادخار، وشاهد رصيدك المتوقع لـ 12 شهرًا بالدينار العراقي.",
-        "live": "https://lo-oxll.github.io/Expenses/"
+        "live": "https://lo-oxll.github.io/Expenses/",
+        "cat": "tool"
       },
       {
         "name": "Calories",
         "title": "حاسبة البروتين والكارب والدهون",
         "desc": "أدخل عمرك وطولك ووزنك ونشاطك وهدفك، واحسب احتياجك اليومي من السعرات والبروتين والكارب والدهون مع توزيع الوجبات.",
-        "live": "https://lo-oxll.github.io/Calories/"
+        "live": "https://lo-oxll.github.io/Calories/",
+        "cat": "tool"
       },
       {
         "name": "QR_code",
         "title": "QR STORE — حرفية وتقنية",
         "desc": "علامة عراقية تدمج التقنية بالحرفية (تطريز، قص ليزر، طباعة مطاطية).",
-        "live": "https://lo-oxll.github.io/QR_code/"
+        "live": "https://lo-oxll.github.io/QR_code/",
+        "cat": "store"
       },
       {
         "name": "Cashier",
         "title": "نظام الكاشير",
         "desc": "نظام كاشير لإدارة المبيعات.",
-        "live": "https://lo-oxll.github.io/Cashier/"
+        "live": "https://lo-oxll.github.io/Cashier/",
+        "cat": "sys"
       },
       {
         "name": "ScanMenu",
         "title": "المنيو الإلكتروني",
         "desc": "منيو إلكتروني يُعرض عبر مسح رمز QR.",
-        "live": "https://lo-oxll.github.io/ScanMenu/"
+        "live": "https://lo-oxll.github.io/ScanMenu/",
+        "cat": "store"
       },
       {
         "name": "loyalty",
         "title": "القائمة وحساباتنا",
         "desc": "قائمة إلكترونية للمطعم مع الطلب ونظام ولاء وروابط التواصل.",
-        "live": "https://lo-oxll.github.io/loyalty/"
+        "live": "https://lo-oxll.github.io/loyalty/",
+        "cat": "store"
       },
       {
         "name": "Iraq-currency-symbol",
         "title": "رمز العملة العراقية",
         "desc": "مشروع خاص برمز العملة العراقية.",
-        "live": "https://lo-oxll.github.io/Iraq-currency-symbol/"
+        "live": "https://lo-oxll.github.io/Iraq-currency-symbol/",
+        "cat": "iqd"
       },
       {
         "name": "IQD",
         "title": "IQD — تصاميم رمز العملة",
         "desc": "عدة تصاميم مقترحة للعملة العراقية لاختيار الأنسب منها، ويوضع بجانب السعر ليعبّر عن «د.ع» أو IQD.",
-        "live": "https://lo-oxll.github.io/IQD/"
+        "live": "https://lo-oxll.github.io/IQD/",
+        "cat": "iqd"
       },
       {
         "name": "Keyboard",
         "title": "Keyboard — الخط الكوفي القديم",
         "desc": "نموذج لوحة مفاتيح لاختيار الأرقام وطريقة الكتابة باللغة العربية بالخط الكوفي القديم، والأرقام تدل على كل زاوية فيه.",
-        "live": "https://lo-oxll.github.io/Keyboard/"
+        "live": "https://lo-oxll.github.io/Keyboard/",
+        "cat": "iqd"
       },
       {
         "name": "Ali-kamil",
         "title": "صفحة التواصل",
         "desc": "صفحة تجمع روابط التواصل والحسابات المهنية والمشاريع.",
-        "live": "https://lo-oxll.github.io/Ali-kamil/"
+        "live": "https://lo-oxll.github.io/Ali-kamil/",
+        "cat": "tool"
       },
       {
         "name": "lo_oxll",
         "title": "CV الإلكتروني",
         "desc": "السيرة الذاتية الرقمية — الشهادات والخبرات والمهارات والمشاريع في أقسام متنقلة.",
-        "live": "https://lo-oxll.github.io/lo_oxll"
+        "live": "https://lo-oxll.github.io/lo_oxll",
+        "cat": "tool"
       },
       {
         "name": "alkafeel",
         "title": "العتبة العباسية المقدسة",
         "desc": "صفحة الروابط الرسمية للعتبة العباسية المقدسة: المواقع ومنصات التواصل والتطبيقات.",
-        "live": "https://lo-oxll.github.io/alkafeel/"
+        "live": "https://lo-oxll.github.io/alkafeel/",
+        "cat": "faith"
       },
       {
         "name": "Biocontrol",
         "title": "رَصَد — رصد الأنواع الغازية",
         "desc": "منصة مجتمعية للإبلاغ عن الأنواع الغازية في العراق.",
-        "live": "https://lo-oxll.github.io/Biocontrol/"
+        "live": "https://lo-oxll.github.io/Biocontrol/",
+        "cat": "sys"
       },
       {
         "name": "Sell",
         "title": "العين الملكية",
         "desc": "وجّه الكاميرا نحو القطع لتتعرف عليها بالذكاء الاصطناعي وتقدّر أسعارها بالدينار العراقي، مع تصدير القائمة إلى Excel. يحتاج مفتاح Anthropic خاصاً بالمستخدم.",
-        "live": "https://lo-oxll.github.io/Sell/"
+        "live": "https://lo-oxll.github.io/Sell/",
+        "cat": "tool"
       },
       {
         "name": "hudayousef",
         "title": "هدى يوسف — بوتيك وكوزمتك وعطور",
         "desc": "صفحة المتجر: مواقع الفروع وحسابات التسوق وأرقام الحجز والدعم.",
-        "live": "https://lo-oxll.github.io/hudayousef/"
+        "live": "https://lo-oxll.github.io/hudayousef/",
+        "cat": "store"
       },
       {
         "name": "Koodi",
         "title": "كودي فاشن شوب",
         "desc": "صفحة متجر كودي: الفروع وأوقات العمل وحسابات التسوق وأرقام التواصل.",
-        "live": "https://lo-oxll.github.io/Koodi/"
+        "live": "https://lo-oxll.github.io/Koodi/",
+        "cat": "store"
       },
       {
         "name": "gissa-web",
         "title": "قصّة | Gissa",
         "desc": "صفحة روابط متجر «قصّة» الإلكتروني وحساباته.",
-        "live": "https://lo-oxll.github.io/gissa-web/"
+        "live": "https://lo-oxll.github.io/gissa-web/",
+        "cat": "store"
       }
   ];
   /* مستودعات لا تُعرض في الصفحة حتى لو وصلت من GitHub */
@@ -228,6 +253,7 @@
       else if (repo.has_pages) live = 'https://' + OWNER + '.github.io/' + encodeURIComponent(name) + '/';
     }
     var art = el('article', 'proj'), langs = el('div', 'langs'), links = el('div', 'proj-links');
+    art.dataset.cat = p.cat || '';
     art.appendChild(el('h2', '', p.title || name));
     art.appendChild(langs);
     art.appendChild(el('p', '', p.desc || (repo && repo.description) || 'مشروع على GitHub'));
@@ -253,7 +279,25 @@
     (repos || []).filter(function (r) { return !shown[key(r.name)]; })
       .sort(function (a, b) { return a.created_at < b.created_at ? -1 : 1; })
       .forEach(function (r) { grid.appendChild(card({}, r)); });
+    applyFilter();
   }
+
+  /* التصنيف: المستودعات الجديدة غير المصنفة تظهر في «الكل» فقط */
+  var bar = document.getElementById('cats');
+  var current = location.hash.slice(1);
+  if (!bar.querySelector('[data-cat="' + current + '"]')) current = 'all';
+
+  function applyFilter() {
+    [].forEach.call(bar.children, function (b) { b.setAttribute('aria-pressed', b.dataset.cat === current); });
+    [].forEach.call(grid.children, function (c) { c.hidden = current !== 'all' && c.dataset.cat !== current; });
+  }
+  bar.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-cat]');
+    if (!b) return;
+    current = b.dataset.cat;
+    applyFilter();
+    try { history.replaceState(null, '', '#' + current); } catch (err) {}
+  });
 
   function loadRepos(page, all) {
     return getJSON('users/' + OWNER + '/repos?type=owner&per_page=100&page=' + page).then(function (list) {
