@@ -1,25 +1,25 @@
 /* ============ الألوان: نهاري (افتراضي) ============ */
 :root{
-  --bg:#f4f5f7;--card:#fff;--card-h:#eef0f5;--line:#d5d9e0;
+  --bg:#fffafa;--card:#fffafa;--card-h:#eef0f5;--line:#d5d9e0;
   --text:#0a0a0a;--muted:#585e6a;--accent:#14285a;
   --shadow:0 1px 2px rgba(10,20,50,.05),0 12px 32px -16px rgba(10,20,50,.16);
   --navy:linear-gradient(145deg,#1c3575 0%,#0f2050 50%,#081230 100%);
   --silver:linear-gradient(145deg,#f4f6f9,#9aa3b2 50%,#e3e7ed);
-  --head-bg:#fff;--head-text:#0a0a0a;--head-sub:#14285a;--head-muted:#585e6a;
+  --head-bg:#fffafa;--head-text:#0a0a0a;--head-sub:#14285a;--head-muted:#585e6a;
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
     --bg:#05070d;--card:#0c1120;--card-h:#131a2e;--line:#283047;
     --text:#fff;--muted:#b3bac8;--accent:#c5cbd6;--shadow:none;
-    --head-bg:var(--card);--head-text:#fff;--head-sub:#e3e7ed;--head-muted:#c5cbd6;
+    --head-bg:var(--bg);--head-text:#fff;--head-sub:#e3e7ed;--head-muted:#c5cbd6;
     color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
     --bg:#05070d;--card:#0c1120;--card-h:#131a2e;--line:#283047;
     --text:#fff;--muted:#b3bac8;--accent:#c5cbd6;--shadow:none;
-    --head-bg:var(--card);--head-text:#fff;--head-sub:#e3e7ed;--head-muted:#c5cbd6;
+    --head-bg:var(--bg);--head-text:#fff;--head-sub:#e3e7ed;--head-muted:#c5cbd6;
     color-scheme:dark;
 }
 
@@ -125,8 +125,8 @@ a.item:hover .arrow{transform:translateX(-3px)}
 footer{text-align:center;color:var(--muted);font-size:.8rem;padding:28px 16px 24px}
 
 /* ============ شكل الكارت ============ */
-.wrap{background:var(--card);border:1px solid var(--line);border-radius:28px;overflow:hidden;box-shadow:var(--shadow);align-self:flex-start}
-header{background:var(--head-bg);color:var(--head-text);padding:40px 20px 30px;margin:0;border-bottom:3px solid #c5cbd6}
+.wrap{align-self:flex-start}
+header{background:var(--head-bg);color:var(--head-text);padding:40px 20px 30px;margin:0;}
 header .role{color:var(--head-sub)}
 header .loc{color:var(--head-muted)}
 header .loc svg{stroke:var(--head-muted)}
