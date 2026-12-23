@@ -1,5 +1,5 @@
 (function () {
-  var OWNER = 'lo-oxll', TTL = 6 * 3600 * 1000, API = 'https://api.github.com/';
+  var OWNER = 'lo-oxll', TTL = 3600 * 1000, API = 'https://api.github.com/';
   var BASE = [
       {
         "name": "EduFlow",
@@ -253,17 +253,75 @@
       else if (repo.has_pages) live = 'https://' + OWNER + '.github.io/' + encodeURIComponent(name) + '/';
     }
     var art = el('article', 'proj'), langs = el('div', 'langs'), links = el('div', 'proj-links');
-    art.dataset.cat = p.cat || '';
-    art.appendChild(el('h2', '', p.title || name));
+    var title = el('h2', '', p.title || name);
+    var desc = el('p', '', p.desc || (repo && repo.description) || 'مشروع على GitHub');
+    art.dataset.cat = p.cat || (repo ? classify(repo, name + ' ' + (repo.description || '')) : '');
+    art.appendChild(title);
     art.appendChild(langs);
-    art.appendChild(el('p', '', p.desc || (repo && repo.description) || 'مشروع على GitHub'));
+    art.appendChild(desc);
     if (live) links.appendChild(link(live, 'i-ext', 'الموقع'));
     if (!p.noCode) links.appendChild(link('https://github.com/' + OWNER + '/' + encodeURIComponent(name), 'i-github', 'الكود'));
     if (p.note) art.appendChild(el('p', 'proj-note', p.note));
     art.appendChild(links);
     if (repo && repo.langs) drawLangs(langs, repo.langs);
     else if (repo) loadLangs(langs, name, repo.pushed_at);
+    if (!p.title && repo && live) describe(art, repo, live, title, desc);
     return art;
+  }
+
+  /* ===== التعريف التلقائي بالمستودعات الجديدة =====
+     العنوان والشرح من صفحة المشروع نفسها، والتصنيف من Topics المستودع أو من الكلمات الدالة */
+  var CATS = ['sys', 'store', 'tool', 'faith', 'iqd'];
+  var RULES = [
+    ['faith', /قران|دعاء|ادعيه|زياره|زيارات|خاشع|عتبه|اهل البيت|quran|dua|mlath/],
+    ['iqd', /دينار|رمز العمله|kufi|iqd|dinar|currency/],
+    ['store', /متجر|بوتيك|منيو|مطعم|ازياء|عطور|تسوق|shop|store|menu|boutique/],
+    ['sys', /نظام|اداره|منصه|كاشير|مخازن|حجز|system|manage|platform|cashier|pos\b|inventory/],
+    ['tool', /حاسبه|مختبر|محول|اداه|calc|tool|lab|convert/]
+  ];
+  function classify(repo, text) {
+    var topic = (repo.topics || []).filter(function (t) { return CATS.indexOf(t) > -1; })[0];
+    if (topic) return topic;
+    var t = String(text).toLowerCase()
+      .replace(/[\u064B-\u0652\u0670]/g, '').replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه');
+    var hit = RULES.filter(function (r) { return r[1].test(t); })[0];
+    return hit ? hit[0] : 'tool';
+  }
+
+  function describe(art, repo, live, title, desc) {
+    var url;
+    try { url = new URL(live); } catch (e) { return; }
+    if (url.origin !== location.origin) return;
+
+    function apply(m) {
+      if (m.title) title.textContent = m.title;
+      if (!repo.description && m.desc) desc.textContent = m.desc;
+      art.dataset.cat = classify(repo, [repo.name, repo.description, m.title, m.desc].join(' '));
+      applyFilter();
+    }
+    var k = 'meta:' + repo.name, cached = read(k);
+    if (cached) apply(cached.m);
+    if (cached && cached.s === repo.pushed_at) return;
+
+    fetch(url.href).then(function (res) {
+      if (!res.ok) throw new Error(res.status);
+      return res.text();
+    }).then(function (html) {
+      /* DOMParser لا يشغّل أي سكربت من الصفحة المقروءة */
+      var doc = new DOMParser().parseFromString(html, 'text/html');
+      function text(sel, attr) {
+        var n = doc.querySelector(sel);
+        var v = n ? (attr ? n.getAttribute(attr) : n.textContent) : '';
+        v = String(v || '').replace(/\s+/g, ' ').trim();
+        return v.length > 180 ? v.slice(0, 177) + '…' : v;
+      }
+      var m = {
+        title: text('title') || text('h1'),
+        desc: text('meta[name="description"]', 'content') || text('meta[property="og:description"]', 'content') || text('main p') || text('h1')
+      };
+      save(k, { s: repo.pushed_at, m: m });
+      apply(m);
+    }).catch(function () {});
   }
 
   /* القائمة المرتبة أولاً، ثم أي مستودع جديد في الأخير حسب تاريخ إنشائه */
@@ -323,7 +381,7 @@
   if (cached && Date.now() - cached.t < TTL) return;
     loadRepos(1, []).then(function (all) {
       var repos = all.filter(function (r) { return !r.fork; }).map(function (r) {
-        return { name: r.name, description: r.description, homepage: r.homepage, has_pages: r.has_pages, created_at: r.created_at, pushed_at: r.pushed_at };
+        return { name: r.name, description: r.description, homepage: r.homepage, has_pages: r.has_pages, topics: r.topics, created_at: r.created_at, pushed_at: r.pushed_at };
       });
       save('repos', { t: Date.now(), d: repos });
       render(repos);
