@@ -45,6 +45,8 @@
     {
       "name": "loyalty",
       "title": "القائمة وحساباتنا"
+      "desc": "منيو إلكتروني يُعرض عبر مسح رمز QR.",
+      "live": "https://lo-oxll.github.io/loyalty/"
     },
     {
       "name": "Iraq-currency-symbol",
