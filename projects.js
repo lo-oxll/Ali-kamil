@@ -1,156 +1,151 @@
 (function () {
   var OWNER = 'lo-oxll', TTL = 6 * 3600 * 1000, API = 'https://api.github.com/';
   var BASE = [
-    {
-      "name": "Ali-kamil",
-      "title": "صفحة التواصل",
-      "desc": "صفحة تجمع روابط التواصل والحسابات المهنية والمشاريع.",
-      "live": "https://lo-oxll.github.io/Ali-kamil/"
-    },
-    {
-      "name": "lo_oxll",
-      "title": "CV الإلكتروني",
-      "desc": "السيرة الذاتية الرقمية — الشهادات والخبرات والمهارات والمشاريع في أقسام متنقلة.",
-      "live": "https://lo-oxll.github.io/lo_oxll"
-    },
-    {
-      "name": "mlath_alkasheen",
-      "title": "مَلاذ الخاشعين",
-      "desc": "موقع للقرآن الكريم والزيارات والأدعية، مرتبة حسب أيام الأسبوع والمراقد.",
-      "live": "https://lo-oxll.github.io/mlath_alkasheen/"
-    },
-    {
-      "name": "Expenses",
-      "title": "مختبر الميزانية الشخصية",
-      "desc": "أدخل الراتب والمصروفات والديون وهدف الادخار، وشاهد رصيدك المتوقع لـ 12 شهرًا بالدينار العراقي.",
-      "live": "https://lo-oxll.github.io/Expenses/"
-    },
-    {
-      "name": "QR_code",
-      "title": "QR STORE — حرفية وتقنية",
-      "desc": "علامة عراقية تدمج التقنية بالحرفية (تطريز، قص ليزر، طباعة مطاطية).",
-      "live": "https://lo-oxll.github.io/QR_code/"
-    },
-    {
-      "name": "Cashier",
-      "title": "نظام الكاشير",
-      "desc": "نظام كاشير لإدارة المبيعات.",
-      "live": "https://lo-oxll.github.io/Cashier/"
-    },
-    {
-      "name": "ScanMenu",
-      "title": "المنيو الإلكتروني",
-      "desc": "منيو إلكتروني يُعرض عبر مسح رمز QR.",
-      "live": "https://lo-oxll.github.io/ScanMenu/"
-    },
-    {
-      "name": "loyalty",
-      "title": "القائمة وحساباتنا",
-      "desc": "قائمة إلكترونية للمطعم مع الطلب ونظام ولاء وروابط التواصل.",
-      "live": "https://lo-oxll.github.io/loyalty/"
-    },
-    {
-      "name": "Iraq-currency-symbol",
-      "title": "رمز العملة العراقية",
-      "desc": "مشروع خاص برمز العملة العراقية.",
-      "live": "https://lo-oxll.github.io/Iraq-currency-symbol/"
-    },
-    {
-      "name": "IQD",
-      "title": "IQD — تصاميم رمز العملة",
-      "desc": "عدة تصاميم مقترحة للعملة العراقية لاختيار الأنسب منها، ويوضع بجانب السعر ليعبّر عن «د.ع» أو IQD.",
-      "live": "https://lo-oxll.github.io/IQD/"
-    },
-    {
-      "name": "Keyboard",
-      "title": "Keyboard — الخط الكوفي القديم",
-      "desc": "نموذج لوحة مفاتيح لاختيار الأرقام وطريقة الكتابة باللغة العربية بالخط الكوفي القديم، والأرقام تدل على كل زاوية فيه.",
-      "live": "https://lo-oxll.github.io/Keyboard/"
-    },
-    {
-      "name": "exam-system",
-      "title": "منصة الاختبارات الإلكترونية",
-      "desc": "منصة اختبارات إلكترونية مع لوحة للمشرف لتعديل الأسئلة.",
-      "live": "https://lo-oxll.github.io/exam-system/"
-    },
-    {
-      "name": "Network",
-      "title": "محاكي الشبكات والألياف الضوئية",
-      "desc": "محاكاة تعليمية لشبكات FTTH: ميزانية القدرة، OTDR، تذاكر الأعطال، SLA، VLAN وطرفية أوامر.",
-      "live": "https://lo-oxll.github.io/Network/"
-    },
-    {
-      "name": "Statistics",
-      "title": "مختبر تحليل البيانات والإحصاء",
-      "desc": "استورد CSV أو Excel وشاهد الإحصاءات الوصفية والارتباط والقيم الشاذة والرسوم فورًا، داخل المتصفح.",
-      "live": "https://lo-oxll.github.io/Statistics/"
-    },
-    {
-      "name": "police_martyrs_press",
-      "title": "نظام مخازن مطبعة شهداء الشرطة",
-      "desc": "نظام إدارة المخازن لمطبعة شهداء الشرطة.",
-      "live": "https://lo-oxll.github.io/police_martyrs_press/"
-    },
-    {
-      "name": "Pharmacy",
-      "title": "النظام الصيدلي",
-      "desc": "نظام صيدلي يتضمن قاعدة بيانات للأدوية.",
-      "live": "https://lo-oxll.github.io/Pharmacy/"
-    },
-    {
-      "name": "Master",
-      "title": "Master — دراسة الماجستير",
-      "desc": "مشروع يُعتمد عليه في دراسة الماجستير، قسم إدارة تقنيات المعلومات.",
-      "live": "https://lo-oxll.github.io/Master/"
-    },
-    {
-      "name": "Biocontrol",
-      "title": "رَصَد — رصد الأنواع الغازية",
-      "desc": "منصة مجتمعية للإبلاغ عن الأنواع الغازية في العراق.",
-      "live": "https://lo-oxll.github.io/Biocontrol/"
-    },
-    {
-      "name": "alkafeel",
-      "title": "العتبة العباسية المقدسة",
-      "desc": "صفحة الروابط الرسمية للعتبة العباسية المقدسة: المواقع ومنصات التواصل والتطبيقات.",
-      "live": "https://lo-oxll.github.io/alkafeel/"
-    },
-    {
-      "name": "gissa-web",
-      "title": "قصّة | Gissa",
-      "desc": "صفحة روابط متجر «قصّة» الإلكتروني وحساباته.",
-      "live": "https://lo-oxll.github.io/gissa-web/"
-    },
-    {
-      "name": "Koodi",
-      "title": "كودي فاشن شوب",
-      "desc": "صفحة متجر كودي: الفروع وأوقات العمل وحسابات التسوق وأرقام التواصل.",
-      "live": "https://lo-oxll.github.io/Koodi/"
-    },
-    {
-      "name": "hudayousef",
-      "title": "هدى يوسف — بوتيك وكوزمتك وعطور",
-      "desc": "صفحة المتجر: مواقع الفروع وحسابات التسوق وأرقام الحجز والدعم.",
-      "live": "https://lo-oxll.github.io/hudayousef/"
-    },
-    {
-      "name": "Slotify",
-      "title": "وقتي — حجز المواعيد والتوظيف",
-      "desc": "منصة لحجز المواعيد والبحث عن عمل أو تقديم خدمة.",
-      "live": "https://lo-oxll.github.io/Slotify/"
-    },
-    {
-      "name": "EduFlow",
-      "title": "EduFlow — نظام إدارة المدارس",
-      "desc": "نظام متكامل لإدارة المدارس مع تسجيل الحضور ببطاقات NFC.",
-      "live": "https://eduflow-aeko.onrender.com/start",
-      "note": "ملاحظة: قد يتأخر فتح الموقع حتى 60 ثانية في المرة الأولى.",
-      "noCode": true
-    }
+      {
+        "name": "mlath_alkasheen",
+        "title": "مَلاذ الخاشعين",
+        "desc": "موقع للقرآن الكريم والزيارات والأدعية، مرتبة حسب أيام الأسبوع والمراقد.",
+        "live": "https://lo-oxll.github.io/mlath_alkasheen/"
+      },
+      {
+        "name": "EduFlow",
+        "title": "EduFlow — نظام إدارة المدارس",
+        "desc": "نظام متكامل لإدارة المدارس مع تسجيل الحضور ببطاقات NFC.",
+        "live": "https://eduflow-aeko.onrender.com/start",
+        "note": "ملاحظة: قد يتأخر فتح الموقع حتى 60 ثانية في المرة الأولى.",
+        "noCode": true
+      },
+      {
+        "name": "exam-system",
+        "title": "منصة الاختبارات الإلكترونية",
+        "desc": "منصة اختبارات إلكترونية مع لوحة للمشرف لتعديل الأسئلة.",
+        "live": "https://lo-oxll.github.io/exam-system/"
+      },
+      {
+        "name": "police_martyrs_press",
+        "title": "نظام مخازن مطبعة شهداء الشرطة",
+        "desc": "نظام إدارة المخازن لمطبعة شهداء الشرطة.",
+        "live": "https://lo-oxll.github.io/police_martyrs_press/"
+      },
+      {
+        "name": "Master",
+        "title": "Master — دراسة الماجستير",
+        "desc": "مشروع يُعتمد عليه في دراسة الماجستير، قسم إدارة تقنيات المعلومات.",
+        "live": "https://lo-oxll.github.io/Master/"
+      },
+      {
+        "name": "Network",
+        "title": "محاكي الشبكات والألياف الضوئية",
+        "desc": "محاكاة تعليمية لشبكات FTTH: ميزانية القدرة، OTDR، تذاكر الأعطال، SLA، VLAN وطرفية أوامر.",
+        "live": "https://lo-oxll.github.io/Network/"
+      },
+      {
+        "name": "Statistics",
+        "title": "مختبر تحليل البيانات والإحصاء",
+        "desc": "استورد CSV أو Excel وشاهد الإحصاءات الوصفية والارتباط والقيم الشاذة والرسوم فورًا، داخل المتصفح.",
+        "live": "https://lo-oxll.github.io/Statistics/"
+      },
+      {
+        "name": "Pharmacy",
+        "title": "النظام الصيدلي",
+        "desc": "نظام صيدلي يتضمن قاعدة بيانات للأدوية.",
+        "live": "https://lo-oxll.github.io/Pharmacy/"
+      },
+      {
+        "name": "Expenses",
+        "title": "مختبر الميزانية الشخصية",
+        "desc": "أدخل الراتب والمصروفات والديون وهدف الادخار، وشاهد رصيدك المتوقع لـ 12 شهرًا بالدينار العراقي.",
+        "live": "https://lo-oxll.github.io/Expenses/"
+      },
+      {
+        "name": "QR_code",
+        "title": "QR STORE — حرفية وتقنية",
+        "desc": "علامة عراقية تدمج التقنية بالحرفية (تطريز، قص ليزر، طباعة مطاطية).",
+        "live": "https://lo-oxll.github.io/QR_code/"
+      },
+      {
+        "name": "Cashier",
+        "title": "نظام الكاشير",
+        "desc": "نظام كاشير لإدارة المبيعات.",
+        "live": "https://lo-oxll.github.io/Cashier/"
+      },
+      {
+        "name": "ScanMenu",
+        "title": "المنيو الإلكتروني",
+        "desc": "منيو إلكتروني يُعرض عبر مسح رمز QR.",
+        "live": "https://lo-oxll.github.io/ScanMenu/"
+      },
+      {
+        "name": "loyalty",
+        "title": "القائمة وحساباتنا",
+        "desc": "قائمة إلكترونية للمطعم مع الطلب ونظام ولاء وروابط التواصل.",
+        "live": "https://lo-oxll.github.io/loyalty/"
+      },
+      {
+        "name": "Iraq-currency-symbol",
+        "title": "رمز العملة العراقية",
+        "desc": "مشروع خاص برمز العملة العراقية.",
+        "live": "https://lo-oxll.github.io/Iraq-currency-symbol/"
+      },
+      {
+        "name": "IQD",
+        "title": "IQD — تصاميم رمز العملة",
+        "desc": "عدة تصاميم مقترحة للعملة العراقية لاختيار الأنسب منها، ويوضع بجانب السعر ليعبّر عن «د.ع» أو IQD.",
+        "live": "https://lo-oxll.github.io/IQD/"
+      },
+      {
+        "name": "Keyboard",
+        "title": "Keyboard — الخط الكوفي القديم",
+        "desc": "نموذج لوحة مفاتيح لاختيار الأرقام وطريقة الكتابة باللغة العربية بالخط الكوفي القديم، والأرقام تدل على كل زاوية فيه.",
+        "live": "https://lo-oxll.github.io/Keyboard/"
+      },
+      {
+        "name": "Ali-kamil",
+        "title": "صفحة التواصل",
+        "desc": "صفحة تجمع روابط التواصل والحسابات المهنية والمشاريع.",
+        "live": "https://lo-oxll.github.io/Ali-kamil/"
+      },
+      {
+        "name": "lo_oxll",
+        "title": "CV الإلكتروني",
+        "desc": "السيرة الذاتية الرقمية — الشهادات والخبرات والمهارات والمشاريع في أقسام متنقلة.",
+        "live": "https://lo-oxll.github.io/lo_oxll"
+      },
+      {
+        "name": "alkafeel",
+        "title": "العتبة العباسية المقدسة",
+        "desc": "صفحة الروابط الرسمية للعتبة العباسية المقدسة: المواقع ومنصات التواصل والتطبيقات.",
+        "live": "https://lo-oxll.github.io/alkafeel/"
+      },
+      {
+        "name": "Biocontrol",
+        "title": "رَصَد — رصد الأنواع الغازية",
+        "desc": "منصة مجتمعية للإبلاغ عن الأنواع الغازية في العراق.",
+        "live": "https://lo-oxll.github.io/Biocontrol/"
+      },
+      {
+        "name": "hudayousef",
+        "title": "هدى يوسف — بوتيك وكوزمتك وعطور",
+        "desc": "صفحة المتجر: مواقع الفروع وحسابات التسوق وأرقام الحجز والدعم.",
+        "live": "https://lo-oxll.github.io/hudayousef/"
+      },
+      {
+        "name": "Koodi",
+        "title": "كودي فاشن شوب",
+        "desc": "صفحة متجر كودي: الفروع وأوقات العمل وحسابات التسوق وأرقام التواصل.",
+        "live": "https://lo-oxll.github.io/Koodi/"
+      },
+      {
+        "name": "gissa-web",
+        "title": "قصّة | Gissa",
+        "desc": "صفحة روابط متجر «قصّة» الإلكتروني وحساباته.",
+        "live": "https://lo-oxll.github.io/gissa-web/"
+      }
   ];
+  /* مستودعات لا تُعرض في الصفحة حتى لو وصلت من GitHub */
+  var HIDDEN = ['Slotify'];
   var KNOWN = { JavaScript: 'js', HTML: 'html', CSS: 'css', Python: 'py' };
   var grid = document.getElementById('projects');
-  var note = document.getElementById('projNote');
 
   function el(tag, cls, text) {
     var n = document.createElement(tag);
@@ -238,6 +233,7 @@
     var byKey = {}, shown = {};
     (repos || []).forEach(function (r) { byKey[key(r.name)] = r; });
     grid.textContent = '';
+    HIDDEN.forEach(function (n) { shown[key(n)] = true; });
     BASE.forEach(function (p) {
       shown[key(p.name)] = true;
       if (!repos || byKey[key(p.name)] || p.noCode) grid.appendChild(card(p, byKey[key(p.name)]));
@@ -275,8 +271,6 @@
       });
       save('repos', { t: Date.now(), d: repos });
       render(repos);
-    }).catch(function () {
-      note.textContent = 'تعذّر الاتصال بـ GitHub حالياً، قد لا تظهر أحدث المستودعات. أعد المحاولة لاحقاً.';
-    });
+    }).catch(function () {});
   }
 })();
