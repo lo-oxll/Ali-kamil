@@ -12,14 +12,14 @@
   :root:not([data-theme="light"]){
     --bg:#05070d;--card:#0c1120;--card-h:#131a2e;--line:#283047;
     --text:#fff;--muted:#b3bac8;--accent:#c5cbd6;--shadow:none;
-    --head-bg:var(--navy);--head-text:#fff;--head-sub:#e3e7ed;--head-muted:#c5cbd6;
+    --head-bg:var(--card);--head-text:#fff;--head-sub:#e3e7ed;--head-muted:#c5cbd6;
     color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
     --bg:#05070d;--card:#0c1120;--card-h:#131a2e;--line:#283047;
     --text:#fff;--muted:#b3bac8;--accent:#c5cbd6;--shadow:none;
-    --head-bg:var(--navy);--head-text:#fff;--head-sub:#e3e7ed;--head-muted:#c5cbd6;
+    --head-bg:var(--card);--head-text:#fff;--head-sub:#e3e7ed;--head-muted:#c5cbd6;
     color-scheme:dark;
 }
 
