@@ -108,13 +108,6 @@ a.item:hover .ic{color:var(--c)}
 .arrow{width:16px;height:16px;stroke:var(--muted);transition:transform .18s}
 a.item:hover .arrow{transform:translateX(-3px)}
 
-/* الإجراء الرئيسي: واتساب */
-.list a.item[href^="https://wa.me"]{background:var(--navy);color:#fff}
-.list a.item[href^="https://wa.me"]:hover{filter:brightness(1.15)}
-.list a.item[href^="https://wa.me"] .ic{background:var(--silver);color:#0f2050}
-.list a.item[href^="https://wa.me"] span{color:#c5cbd6}
-.list a.item[href^="https://wa.me"] .arrow{stroke:#c5cbd6}
-
 /* ============ شبكة السوشال ============ */
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .grid a.item{
@@ -126,22 +119,21 @@ a.item:hover .arrow{transform:translateX(-3px)}
 .grid .tx{flex:none;max-width:100%}
 .grid .tx b{font-size:.82rem;font-weight:500}
 
-.card-link{display:inline-block;margin-top:16px;padding:10px 22px;border-radius:999px;background:var(--navy);color:#fff;text-decoration:none;font-size:.9rem;font-weight:600}
-.card-link:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+footer{text-align:center;color:var(--muted);font-size:.8rem;padding:28px 16px 24px}
 
-footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:40px}
-
-/* ============ الشاشات العريضة: عمودان ============ */
-@media (min-width:900px){
-  body{padding-top:64px}
-  .wrap{
-    max-width:900px;display:grid;align-content:start;
-    grid-template-columns:320px minmax(0,1fr);column-gap:72px;
-  }
-  .wrap > *{grid-column:2}
-  .wrap > header{grid-column:1;grid-row:1 / span 7;align-self:start;position:sticky;top:64px;padding-top:24px}
-  .wrap > h2:first-of-type{margin-top:0}
-  .toggle{top:-40px}
-}
+/* ============ شكل الكارت ============ */
+.wrap{background:var(--card);border:1px solid var(--line);border-radius:28px;overflow:hidden;box-shadow:var(--shadow);align-self:flex-start}
+header{background:var(--navy);color:#fff;padding:40px 20px 30px;margin:0;border-bottom:3px solid #c5cbd6}
+header .role{color:#e3e7ed}
+header .loc{color:#c5cbd6}
+header .loc svg{stroke:#c5cbd6}
+.toggle{top:14px;left:14px;background:transparent;border-color:#c5cbd680;color:#fff}
+.toggle:hover{border-color:#fff}
+.toggle:focus-visible{outline-color:#fff}
+h2{margin:26px 20px 10px;color:var(--accent)}
+.list,.grid{margin:0 14px}
+.list{box-shadow:none}
+.ic{background:var(--navy);color:#fff;border:1px solid #c5cbd666}
+a.item:hover .ic{color:#c5cbd6}
 
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
