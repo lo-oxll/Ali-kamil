@@ -3,8 +3,9 @@
   var BASE = [
     {
       "name": "Ali-kamil",
-      "title": "بطاقة تواصل وتعريف",
-      "live": "index.html"
+      "title": "صفحة التواصل",
+      "desc": "صفحة تجمع روابط التواصل والحسابات المهنية والمشاريع.",
+      "live": "https://lo-oxll.github.io/Ali-kamil/"
     },
     {
       "name": "lo_oxll",
@@ -44,8 +45,8 @@
     },
     {
       "name": "loyalty",
-      "title": "القائمة وحساباتنا"
-      "desc": "منيو إلكتروني يُعرض عبر مسح رمز QR.",
+      "title": "القائمة وحساباتنا",
+      "desc": "قائمة إلكترونية للمطعم مع الطلب ونظام ولاء وروابط التواصل.",
       "live": "https://lo-oxll.github.io/loyalty/"
     },
     {
@@ -68,7 +69,9 @@
     },
     {
       "name": "exam-system",
-      "title": "منصة الاختبارات الإلكترونية"
+      "title": "منصة الاختبارات الإلكترونية",
+      "desc": "منصة اختبارات إلكترونية مع لوحة للمشرف لتعديل الأسئلة.",
+      "live": "https://lo-oxll.github.io/exam-system/"
     },
     {
       "name": "Network",
@@ -90,7 +93,9 @@
     },
     {
       "name": "Pharmacy",
-      "title": "النظام الصيدلي"
+      "title": "النظام الصيدلي",
+      "desc": "نظام صيدلي يتضمن قاعدة بيانات للأدوية.",
+      "live": "https://lo-oxll.github.io/Pharmacy/"
     },
     {
       "name": "Master",
@@ -106,11 +111,15 @@
     },
     {
       "name": "alkafeel",
-      "title": "العتبة العباسية المقدسة"
+      "title": "العتبة العباسية المقدسة",
+      "desc": "صفحة الروابط الرسمية للعتبة العباسية المقدسة: المواقع ومنصات التواصل والتطبيقات.",
+      "live": "https://lo-oxll.github.io/alkafeel/"
     },
     {
       "name": "gissa-web",
-      "title": "قصّة | Gissa"
+      "title": "قصّة | Gissa",
+      "desc": "صفحة روابط متجر «قصّة» الإلكتروني وحساباته.",
+      "live": "https://lo-oxll.github.io/gissa-web/"
     }
   ];
   var KNOWN = { JavaScript: 'js', HTML: 'html', CSS: 'css', Python: 'py' };
