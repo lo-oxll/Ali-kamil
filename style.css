@@ -139,4 +139,16 @@ h2{margin:26px 20px 10px;color:var(--accent)}
 .ic{background:var(--navy);color:#fff;border:1px solid #c5cbd666}
 a.item:hover .ic{color:#c5cbd6}
 
+/* ============ صفحة المشاريع ============ */
+header.proj-head{padding:72px 20px 24px}
+.back{display:inline-block;margin-top:8px;padding:8px;color:var(--head-sub);font-size:.9rem}
+.projects{display:grid;gap:12px;padding:20px 14px 0}
+.proj{border:1px solid var(--line);border-radius:18px;padding:16px}
+.proj h2{margin:0;font-size:1rem}
+.proj p{color:var(--muted);font-size:.88rem;margin-top:6px}
+.proj-links{display:flex;gap:10px;margin-top:12px}
+.proj-links a{padding:9px 22px;border-radius:999px;border:1px solid var(--line);color:var(--text);text-decoration:none;font-size:.85rem;font-weight:600}
+.proj-links a:first-child{background:var(--navy);color:#fff}
+.back:focus-visible,.proj-links a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
